@@ -30,6 +30,7 @@ An enhanced fork of the **Onboard** on-screen keyboard (`1.4.1-10.1`, Debian 13+
 ## Installation & Reproduction
 
 ### 1. System Prerequisites (Debian / Ubuntu)
+Install the base `onboard` package first — it provides `/usr/bin/onboard`, the `/usr/share/onboard/` layouts/themes/UI files, GSettings schemas, and system dependencies:
 ```bash
 sudo apt update
 sudo apt install onboard python3-gi gir1.2-gtk-3.0 pulseaudio-utils
