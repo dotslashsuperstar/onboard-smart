@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" version="1.1">
+  <rect x="6" y="2.2" width="4" height="6.8" rx="2" ry="2"
+        style="fill:none;stroke:#000000;stroke-width:1.1"/>
+  <path d="M 4,7.2 A 4,4 0 0 0 12,7.2"
+        style="fill:none;stroke:#000000;stroke-width:1.1;stroke-linecap:round"/>
+  <line x1="8" y1="11.2" x2="8" y2="13.8"
+        style="stroke:#000000;stroke-width:1.1;stroke-linecap:round"/>
+  <line x1="5.5" y1="13.8" x2="10.5" y2="13.8"
+        style="stroke:#000000;stroke-width:1.1;stroke-linecap:round"/>
+</svg>
