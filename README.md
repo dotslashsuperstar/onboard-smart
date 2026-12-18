@@ -156,3 +156,8 @@ PYTHONPATH=. python3 -m doctest Onboard/TextContext.py Onboard/WordSuggestions.p
 
 ## License
 This repository is a derivative work of **Onboard**, which is licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**. See [`LICENSE`](LICENSE) for the full text.
+
+## Support & Donations
+
+- **Ko-fi:** [https://ko-fi.com/dotslashsuperstar](https://ko-fi.com/dotslashsuperstar)
+- **Bitcoin (BTC):** `bc1qu0me8tyyz0slhuwgxf6dnj7hg98n9ea8nxlyrp`
