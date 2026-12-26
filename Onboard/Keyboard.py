@@ -683,6 +683,7 @@ class Keyboard(WordSuggestions):
         self._layout_views = []
         self._smart_cfg = SmartSuggestConfig()
         self._voice_typing = VoiceTypingManager(self._smart_cfg)
+        self._force_top_timer_id = None
 
         self._unpress_timers = UnpressTimers(self)
         self._touch_feedback = TouchFeedback()
@@ -949,6 +950,7 @@ class Keyboard(WordSuggestions):
         self.update_modifiers()
 
         self.update_scanner_enabled()
+        self._sync_force_top_timer()
 
         # notify views
         for view in self._layout_views:
@@ -985,7 +987,7 @@ class Keyboard(WordSuggestions):
                   BCHide, BCShowClick, BCMove, BCPreferences, BCQuit,
                   BCExpandCorrections, BCPreviousPredictions,
                   BCNextPredictions, BCPauseLearning, BCLanguage,
-                  BCTermMode, BCVoiceTyping,
+                  BCTermMode, BCVoiceTyping, BCForceTop,
                   BCStealthMode, BCAutoLearn, BCAutoPunctuation, BCInputline,
                   ]}
         for key in self.layout.iter_global_keys():
@@ -2975,6 +2977,68 @@ class BCVoiceTyping(ButtonController):
         else:
             self.key.show_image = bool(self.key.image_filenames)
             self.key.labels = {} if self.key.show_image else {0: "Mic"}
+
+
+class BCForceTop(ButtonController):
+
+    id = "force-top"
+
+    def release(self, view, button, event_type):
+        cfg = getattr(self.keyboard, "_smart_cfg", None)
+        if cfg is None:
+            return
+        new_val = not bool(cfg.get("force_on_top"))
+        cfg.set("force_on_top", new_val)
+        self.keyboard._sync_force_top_timer()
+        self.update()
+        self.keyboard.redraw([self.key])
+
+    def update(self):
+        cfg = getattr(self.keyboard, "_smart_cfg", None)
+        visible = bool(cfg.get("show_force_top_button")) if cfg else True
+        active = bool(cfg.get("force_on_top")) if cfg else False
+        self.set_visible(visible)
+        self.set_active(active)
+
+
+def _keyboard_sync_force_top_timer(self):
+    active = bool(self._smart_cfg.get("force_on_top"))
+    if active:
+        self._raise_to_very_top_once()
+        if self._force_top_timer_id is None:
+            self._force_top_timer_id = GLib.timeout_add(
+                400, self._on_force_top_tick)
+    else:
+        if self._force_top_timer_id is not None:
+            GLib.source_remove(self._force_top_timer_id)
+            self._force_top_timer_id = None
+
+
+def _keyboard_raise_to_very_top_once(self):
+    for view in self._layout_views:
+        if hasattr(view, "raise_to_top"):
+            view.raise_to_top()
+        win = view.get_toplevel() if hasattr(view, "get_toplevel") else None
+        if win is not None and hasattr(win, "set_keep_above") and win.is_visible():
+            win.set_keep_above(True)
+            gdk_win = win.get_window()
+            if gdk_win:
+                gdk_win.raise_()
+    if getattr(self, "_touch_feedback", None):
+        self._touch_feedback.raise_all()
+
+
+def _keyboard_on_force_top_tick(self):
+    if not self._smart_cfg.get("force_on_top"):
+        self._force_top_timer_id = None
+        return False
+    self._raise_to_very_top_once()
+    return True
+
+
+Keyboard._sync_force_top_timer = _keyboard_sync_force_top_timer
+Keyboard._raise_to_very_top_once = _keyboard_raise_to_very_top_once
+Keyboard._on_force_top_tick = _keyboard_on_force_top_tick
 
 
 def _keyboard_toggle_voice_typing(self):

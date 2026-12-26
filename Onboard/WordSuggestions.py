@@ -2292,12 +2292,13 @@ class WordListPanel(LayoutPanel):
 
     def ensure_voice_typing_button(self):
         """
-        Clone a template wordlist button to add 'term-mode' (terminal icon)
-        and 'voice-typing' (microphone icon) buttons into any layout's
-        WordListPanel.
+        Clone a template wordlist button to add 'term-mode' (terminal icon),
+        'voice-typing' (microphone icon), and 'force-top' (pin-to-top icon)
+        buttons into any layout's WordListPanel.
         """
         self._clone_wordlist_button("term-mode", "Term", "terminal.svg")
         self._clone_wordlist_button("voice-typing", "Mic", "microphone.svg")
+        self._clone_wordlist_button("force-top", "Top", "pin-top.svg")
 
     def create_keys(self, correction_choices, prediction_choices):
         self.ensure_voice_typing_button()
@@ -2311,6 +2312,7 @@ class WordListPanel(LayoutPanel):
                                                "language",
                                                "term-mode",
                                                "voice-typing",
+                                               "force-top",
                                                "hide"]))
         # scroll to current position
         first = self._first_prediction
@@ -2358,7 +2360,8 @@ class WordListPanel(LayoutPanel):
             list(config.word_suggestions.get_shown_wordlist_button_ids())
         ss_cfg = SmartSuggestConfig()
         for btn_id, cfg_key in (("term-mode", "show_term_button"),
-                                ("voice-typing", "voice_typing_enabled")):
+                                ("voice-typing", "voice_typing_enabled"),
+                                ("force-top", "show_force_top_button")):
             if ss_cfg.get(cfg_key) and \
                btn_id not in enabled_button_ids and \
                list(self.find_ids([btn_id])):

@@ -1491,6 +1491,10 @@ class PageWordSuggestions(DialogBuilder):
                   "show_term_button")
         add_check("Force Terminal Mode (use shell/command suggestions everywhere)",
                   "force_term_mode")
+        add_check("Show Force-to-Top button on suggestion bar",
+                  "show_force_top_button")
+        add_check("Force Onboard to very top (above browser/Vaultwarden popups)",
+                  "force_on_top")
         add_check("Prioritize code & Neovim completions",
                   "prioritize_code_completion")
         add_check("Integrate Neovim LSP completions", "lsp_enabled")

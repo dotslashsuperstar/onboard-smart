@@ -89,7 +89,8 @@ class SmartSuggestConfig:
         "voice_resolve_with_ollama": True,
         "force_term_mode": False,
         "show_term_button": True,
-        "show_phrase_bar": True,
+        "force_on_top": False,
+        "show_force_top_button": True,
         "disable_move_button": False,
         "disable_showclick_button": True,
     }
