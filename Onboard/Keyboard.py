@@ -2985,10 +2985,10 @@ class BCForceTop(ButtonController):
 
     def release(self, view, button, event_type):
         cfg = getattr(self.keyboard, "_smart_cfg", None)
-        if cfg is None:
-            return
-        new_val = not bool(cfg.get("force_on_top"))
-        cfg.set("force_on_top", new_val)
+        new_val = not bool(config.window.force_to_top)
+        config.window.force_to_top = new_val
+        if cfg is not None:
+            cfg.set("force_on_top", new_val)
         self.keyboard._sync_force_top_timer()
         self.update()
         self.keyboard.redraw([self.key])
@@ -2996,13 +2996,17 @@ class BCForceTop(ButtonController):
     def update(self):
         cfg = getattr(self.keyboard, "_smart_cfg", None)
         visible = bool(cfg.get("show_force_top_button")) if cfg else True
-        active = bool(cfg.get("force_on_top")) if cfg else False
+        active = bool(config.window.force_to_top or
+                      (cfg and cfg.get("force_on_top")))
         self.set_visible(visible)
         self.set_active(active)
 
 
 def _keyboard_sync_force_top_timer(self):
-    active = bool(self._smart_cfg.get("force_on_top"))
+    active = bool(config.window.force_to_top or
+                  self._smart_cfg.get("force_on_top"))
+    if active and not config.window.force_to_top:
+        config.window.force_to_top = True
     if active:
         self._raise_to_very_top_once()
         if self._force_top_timer_id is None:
@@ -3029,7 +3033,8 @@ def _keyboard_raise_to_very_top_once(self):
 
 
 def _keyboard_on_force_top_tick(self):
-    if not self._smart_cfg.get("force_on_top"):
+    if not (config.window.force_to_top or
+            self._smart_cfg.get("force_on_top")):
         self._force_top_timer_id = None
         return False
     self._raise_to_very_top_once()
