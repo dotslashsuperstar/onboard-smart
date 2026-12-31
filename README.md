@@ -160,4 +160,4 @@ This repository is a derivative work of **Onboard**, which is licensed under the
 ## Support & Donations
 
 - **Ko-fi:** [https://ko-fi.com/dotslashsuperstar](https://ko-fi.com/dotslashsuperstar)
-- **Bitcoin (BTC):** `bc1qu0me8tyyz0slhuwgxf6dnj7hg98n9ea8nxlyrp`
+- **Bitcoin (BTC):** `bc1q55yhcvcwvlljla39tqxpfh07ta7uqwu8ledn26`
